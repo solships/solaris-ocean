@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="Annual mean sea ice extent, both hemispheres, 1979 to 2026. The Arctic declines steadily throughout. The Antarctic is flat until 2015 then falls sharply.">
+<line x1="58" y1="341.3" x2="788" y2="341.3" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="345.3" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">10</text>
+<line x1="58" y1="240.1" x2="788" y2="240.1" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="244.1" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">11</text>
+<line x1="58" y1="138.9" x2="788" y2="138.9" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="142.9" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">12</text>
+<line x1="58" y1="37.7" x2="788" y2="37.7" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="41.7" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">13</text>
+<text x="73.5" y="428" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">1980</text>
+<text x="228.9" y="428" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">1990</text>
+<text x="384.2" y="428" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2000</text>
+<text x="539.5" y="428" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2010</text>
+<text x="694.8" y="428" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2020</text>
+<rect x="601.6" y="30" width="139.8" height="358" fill="#3aa0c9" opacity="0.07"/>
+<text x="671.5" y="46" fill="rgba(240,232,216,0.30)" font-family="'Inter',system-ui,sans-serif" font-size="11" text-anchor="middle">2014 peak to 2023 trough</text>
+<path d="M58.0,103.5 L73.5,103.5 L89.1,124.0 L104.6,91.6 L120.1,103.1 L135.7,146.9 L151.2,137.3 L166.7,116.2 M197.8,118.5 L213.3,140.2 L228.9,167.6 L244.4,162.1 L259.9,126.6 L275.4,144.4 L291.0,135.6 L306.5,195.8 L322.0,154.0 L337.6,170.3 L353.1,161.1 L368.6,168.0 L384.2,187.6 L399.7,177.2 L415.2,201.1 L430.8,197.7 L446.3,214.6 L461.8,247.4 L477.4,261.0 L492.9,290.8 L508.4,241.1 L524.0,244.6 L539.5,267.0 L555.0,290.0 L570.6,298.9 L586.1,248.1 L601.6,259.1 L617.1,281.7 L632.7,323.5 L648.2,299.3 L663.7,303.1 L679.3,318.4 L694.8,324.6 L710.3,283.1 L725.9,272.0 L741.4,291.6 L756.9,300.3 L772.5,326.0 L788.0,328.5" fill="none" stroke="#c4862f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="788.0" cy="328.5" r="4" fill="#c4862f" stroke="#061420" stroke-width="2"/>
+<text x="800.0" y="332.5" fill="#c4862f" font-family="'Inter',system-ui,sans-serif" font-size="13" font-weight="500">Arctic</text>
+<path d="M58.0,173.9 L73.5,219.3 L89.1,200.9 L104.6,180.0 L120.1,205.3 L135.7,196.7 L151.2,182.4 L166.7,235.7 M197.8,199.3 L213.3,201.7 L228.9,203.3 L244.4,189.7 L259.9,202.2 L275.4,202.5 L291.0,166.5 L306.5,164.4 L322.0,164.7 L337.6,205.6 L353.1,170.2 L368.6,168.1 L384.2,166.9 L399.7,176.5 L415.2,222.5 L430.8,146.6 L446.3,145.1 L461.8,174.5 L477.4,198.2 L492.9,175.6 L508.4,117.1 L524.0,139.1 L539.5,133.2 L555.0,194.6 L570.6,140.8 L586.1,90.8 L601.6,65.4 L617.1,101.9 L632.7,222.0 L648.2,270.3 L663.7,245.0 L679.3,257.2 L694.8,181.5 L710.3,186.5 L725.9,272.5 L741.4,352.6 L756.9,297.1 L772.5,282.0 L788.0,260.7" fill="none" stroke="#3aa0c9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="788.0" cy="260.7" r="4" fill="#3aa0c9" stroke="#061420" stroke-width="2"/>
+<text x="800.0" y="264.7" fill="#3aa0c9" font-family="'Inter',system-ui,sans-serif" font-size="13" font-weight="500">Antarctic</text>
+<text x="58" y="444" fill="rgba(240,232,216,0.30)" font-family="'Inter',system-ui,sans-serif" font-size="11">Annual mean of twelve monthly means, million km². 1987 omitted: the satellite transition leaves it too sparse to average. NSIDC Sea Ice Index v4.</text>
+</svg>

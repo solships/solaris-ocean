@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-label="Days per year when both poles were more than one million square kilometres below normal. Zero every year from 1979 to 2015, then rising sharply after 2016, peaking at 148 days in 2025.">
+<line x1="58" y1="215.9" x2="876" y2="215.9" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="219.9" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">50</text>
+<line x1="58" y1="147.7" x2="876" y2="147.7" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="151.7" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">100</text>
+<line x1="58" y1="79.6" x2="876" y2="79.6" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<text x="48" y="83.6" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="end">150</text>
+<line x1="58" y1="284.0" x2="876" y2="284.0" stroke="rgba(240,232,216,0.09)" stroke-width="1"/>
+<rect x="688.5" y="232.2" width="14.0" height="51.8" rx="4" fill="#3aa0c9"/>
+<text x="695.6" y="224.2" fill="#f0e8d8" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">38</text>
+<rect x="705.6" y="279.9" width="14.0" height="4.1" rx="4" fill="#3aa0c9"/>
+<rect x="739.7" y="278.5" width="14.0" height="5.5" rx="4" fill="#3aa0c9"/>
+<rect x="807.8" y="195.4" width="14.0" height="88.6" rx="4" fill="#3aa0c9"/>
+<text x="814.9" y="187.4" fill="#f0e8d8" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">65</text>
+<rect x="824.9" y="116.4" width="14.0" height="167.6" rx="4" fill="#3aa0c9"/>
+<text x="831.9" y="108.4" fill="#f0e8d8" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">123</text>
+<rect x="841.9" y="82.3" width="14.0" height="201.7" rx="4" fill="#3aa0c9"/>
+<text x="848.9" y="74.3" fill="#f0e8d8" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">148</text>
+<rect x="859.0" y="198.1" width="14.0" height="85.9" rx="4" fill="#3aa0c9"/>
+<text x="866.0" y="190.1" fill="#f0e8d8" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">63</text>
+<text x="82.1" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">1980</text>
+<text x="252.5" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">1990</text>
+<text x="422.9" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2000</text>
+<text x="593.3" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2010</text>
+<text x="763.7" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2020</text>
+<text x="866.0" y="308" fill="rgba(240,232,216,0.30)" font-family="'JetBrains Mono','SF Mono',monospace" font-size="11" text-anchor="middle">2026</text>
+<text x="58" y="28" fill="rgba(240,232,216,0.62)" font-family="'Inter',system-ui,sans-serif" font-size="12">Thirty-seven consecutive years at zero, then this.</text>
+<text x="58" y="324" fill="rgba(240,232,216,0.30)" font-family="'Inter',system-ui,sans-serif" font-size="11">Days per year with both poles more than 1.0 million km² below their 1991 to 2020 normal. 2026 is incomplete, through 12 December.</text>
+</svg>
