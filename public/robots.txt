@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://solaris.blue/sitemap-index.xml
+Sitemap: https://currentsolaris.com/sitemap-index.xml
