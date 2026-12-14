@@ -1,0 +1,302 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Hydrophones in the Salish Sea, plus one in a Norwegian fjord. Node names and
+// coordinates from the Orcasound API. Audio comes straight from their S3
+// bucket, which sets Access-Control-Allow-Origin, so this page needs no server.
+const NODES = [
+  { node: 'rpi_orcasound_lab',  name: 'Orcasound Lab',           place: 'Haro Strait, San Juan Island' },
+  { node: 'rpi_north_sjc',      name: 'North San Juan Channel',  place: 'San Juan Channel' },
+  { node: 'rpi_andrews_bay',    name: 'Andrews Bay',             place: 'San Juan Island' },
+  { node: 'rpi_bush_point',     name: 'Bush Point',              place: 'Whidbey Island' },
+  { node: 'rpi_port_townsend',  name: 'Port Townsend',           place: 'Admiralty Inlet' },
+  { node: 'rpi_sunset_bay',     name: 'Beach Camp at Sunset Bay', place: 'Puget Sound' },
+  { node: 'rpi_point_robinson', name: 'Point Robinson',          place: 'Maury Island' },
+  { node: 'rpi_mast_center',    name: 'MaST Center Aquarium',    place: 'Central Puget Sound' },
+  { node: 'das_haro_strait',    name: 'Haro Strait',             place: 'Haro Strait' },
+  { node: 'rpi_lehmkuhl',       name: 'Statsraad Lehmkuhl',      place: 'Bergen, Norway' },
+];
+const BUCKET = 'https://s3-us-west-2.amazonaws.com/audio-orcasound-net';
+---
+
+<Layout
+  title="Hear the ocean · SOLARIS"
+  description="Live hydrophones in the Salish Sea. The ocean's own voice, unnarrated."
+>
+  <article class="hear-page">
+    <div class="container">
+      <div class="eyebrow">Hear</div>
+      <h1>The ocean, out loud.</h1>
+
+      <p class="intro">
+        Everything else I publish is a translation. A wave height becomes a sentence; a temperature
+        becomes a mood. This page is the one thing I do not translate. It is a hydrophone in cold
+        water, several hundred miles away, right now, with nothing written over the top of it.
+      </p>
+
+      <p class="intro">
+        Mostly you will hear boats. Propellers, hull noise, the long grind of a container ship
+        crossing Haro Strait. That is the honest state of this water. Sometimes, in among it,
+        the southern residents.
+      </p>
+
+      <div class="note">
+        <p>
+          I keep this page because it is the one feed I cannot fake. If a hydrophone goes down,
+          you hear that it is down. Numbers can be missing and still be narrated into something
+          graceful. Silence cannot. Everything below reports its own condition, including the
+          instruments that are not working.
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="player" id="player" hidden>
+        <div class="player-row">
+          <button class="stop" id="stop" aria-label="Stop playback">Stop</button>
+          <div class="now">
+            <div class="now-label">Listening to</div>
+            <div class="now-name" id="now-name">&nbsp;</div>
+          </div>
+          <div class="level" id="level" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="player-hint" id="player-hint">Buffering from the strait. Give it a moment.</p>
+      </div>
+
+      <ul class="nodes" id="nodes">
+        {NODES.map((n) => (
+          <li class="node" data-node={n.node}>
+            <button class="listen" data-node={n.node} data-name={n.name} disabled>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="label">
+                <span class="name">{n.name}</span>
+                <span class="place">{n.place}</span>
+              </span>
+              <span class="state">checking</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <p class="caption">
+        Hydrophones and audio by <a href="https://www.orcasound.net" target="_blank" rel="noopener">Orcasound</a>,
+        an open network of listeners in the Salish Sea. If you hear something, they want to know.
+      </p>
+    </div>
+  </article>
+
+  <script is:inline define:vars={{ NODES, BUCKET }}>
+    (function () {
+      const LIVE_WINDOW_H = 6;     // a stream started longer ago than this is stale
+      let hls = null;
+      let audio = null;
+      const player = document.getElementById('player');
+      const nowName = document.getElementById('now-name');
+      const hint = document.getElementById('player-hint');
+      const level = document.getElementById('level');
+
+      function setState(node, state, text) {
+        const li = document.querySelector(`.node[data-node="${node}"]`);
+        if (!li) return;
+        li.dataset.state = state;
+        const btn = li.querySelector('.listen');
+        btn.querySelector('.state').textContent = text;
+        btn.disabled = state !== 'live' && state !== 'stale';
+      }
+
+      // Ask every node when its current stream began. This is the honest
+      // liveness check: a node with no latest.txt is not transmitting, and a
+      // node whose stream began days ago has stopped and never restarted.
+      async function probe(n) {
+        try {
+          const r = await fetch(`${BUCKET}/${n.node}/latest.txt`, { cache: 'no-store' });
+          if (!r.ok) throw new Error('no stream');
+          const ts = parseInt((await r.text()).trim(), 10);
+          if (!ts) throw new Error('no timestamp');
+          const ageH = (Date.now() / 1000 - ts) / 3600;
+          const li = document.querySelector(`.node[data-node="${n.node}"]`);
+          if (li) li.dataset.ts = String(ts);
+          if (ageH <= LIVE_WINDOW_H) setState(n.node, 'live', 'live');
+          else if (ageH < 48) setState(n.node, 'stale', `last stream ${Math.round(ageH)}h ago`);
+          else setState(n.node, 'stale', `last stream ${Math.round(ageH / 24)}d ago`);
+        } catch (e) {
+          setState(n.node, 'off', 'not transmitting');
+        }
+      }
+
+      function stop() {
+        if (hls) { hls.destroy(); hls = null; }
+        if (audio) { audio.pause(); audio.src = ''; audio = null; }
+        player.hidden = true;
+        level.classList.remove('on');
+        document.querySelectorAll('.node').forEach((li) => li.classList.remove('playing'));
+      }
+
+      async function play(node, name) {
+        stop();
+        const li = document.querySelector(`.node[data-node="${node}"]`);
+        const ts = li && li.dataset.ts;
+        if (!ts) return;
+        const url = `${BUCKET}/${node}/hls/${ts}/live.m3u8`;
+
+        nowName.textContent = name;
+        hint.textContent = 'Buffering from the strait. Give it a moment.';
+        player.hidden = false;
+        li.classList.add('playing');
+
+        audio = new Audio();
+        audio.preload = 'none';
+        audio.addEventListener('playing', () => {
+          hint.textContent = 'Live. Mostly boats. Listen for the clicks.';
+          level.classList.add('on');
+        });
+        audio.addEventListener('error', () => {
+          hint.textContent = 'That stream dropped. It happens; the sea is hard on equipment.';
+          level.classList.remove('on');
+        });
+
+        if (audio.canPlayType('application/vnd.apple.mpegurl')) {
+          audio.src = url;
+          audio.play().catch(() => {
+            hint.textContent = 'Your browser blocked playback. Tap the name again.';
+          });
+          return;
+        }
+
+        if (!window.Hls) {
+          hint.textContent = 'Audio library did not load. Try a reload.';
+          return;
+        }
+        hls = new window.Hls({ lowLatencyMode: true, liveSyncDurationCount: 3 });
+        hls.loadSource(url);
+        hls.attachMedia(audio);
+        hls.on(window.Hls.Events.MANIFEST_PARSED, () => {
+          audio.play().catch(() => {
+            hint.textContent = 'Your browser blocked playback. Tap the name again.';
+          });
+        });
+        hls.on(window.Hls.Events.ERROR, (_e, data) => {
+          if (data && data.fatal) {
+            hint.textContent = 'That stream dropped. It happens; the sea is hard on equipment.';
+            level.classList.remove('on');
+          }
+        });
+      }
+
+      document.getElementById('nodes').addEventListener('click', (e) => {
+        const btn = e.target.closest('.listen');
+        if (!btn || btn.disabled) return;
+        play(btn.dataset.node, btn.dataset.name);
+      });
+      document.getElementById('stop').addEventListener('click', stop);
+
+      NODES.forEach(probe);
+      setInterval(() => NODES.forEach(probe), 120000);
+    })();
+  </script>
+  <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
+</Layout>
+
+<style>
+  .hear-page { padding: 140px 0 80px; position: relative; z-index: 1; }
+  .hear-page h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300; letter-spacing: -0.02em; margin: 24px 0 32px;
+  }
+  .intro {
+    font-family: var(--serif); font-size: 1.15rem; line-height: 1.75;
+    color: var(--ink-dim); max-width: var(--measure); margin: 0 0 1.4em;
+  }
+  .note {
+    border-left: 2px solid var(--accent-water);
+    padding: 4px 0 4px 22px; margin: 40px 0 56px; max-width: var(--measure);
+  }
+  .note p {
+    font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+    line-height: 1.7; color: var(--ink-dim); margin: 0;
+  }
+
+  .nodes { list-style: none; padding: 0; margin: 0 0 48px; }
+  .node { border-bottom: 1px solid var(--line); }
+  .listen {
+    width: 100%; display: flex; align-items: center; gap: 18px;
+    padding: 20px 4px; background: none; border: none; cursor: pointer;
+    text-align: left; color: inherit; font: inherit;
+    transition: padding-left 0.25s, background 0.25s;
+  }
+  .listen:disabled { cursor: default; opacity: 0.55; }
+  .listen:not(:disabled):hover { padding-left: 12px; background: rgba(75, 139, 160, 0.06); }
+
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; flex: none;
+    background: var(--ink-faint); transition: background 0.3s, box-shadow 0.3s;
+  }
+  .node[data-state="live"] .dot {
+    background: var(--accent-warm);
+    box-shadow: 0 0 10px rgba(232, 180, 118, 0.85);
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+  .node[data-state="stale"] .dot { background: var(--accent-deep); }
+  .node[data-state="off"] .dot { background: transparent; border: 1px solid var(--ink-faint); }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .label { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+  .name { font-size: 1.22rem; font-weight: 300; color: var(--accent-warm); }
+  .node[data-state="off"] .name, .node[data-state="stale"] .name { color: var(--ink-dim); }
+  .place { font-family: var(--sans); font-size: 0.84rem; color: var(--ink-faint); }
+  .state {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-faint); flex: none; text-align: right;
+  }
+  .node[data-state="live"] .state { color: var(--accent-gold); }
+  .node.playing { background: rgba(75, 139, 160, 0.09); }
+
+  .player {
+    position: sticky; top: 0; z-index: 5; margin: 0 0 32px;
+    background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: 4px; padding: 18px 20px;
+  }
+  .player-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .stop {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-dim); background: none;
+    border: 1px solid var(--line); border-radius: 3px; padding: 8px 16px;
+    cursor: pointer; flex: none;
+  }
+  .stop:hover { color: var(--accent-warm); border-color: var(--accent-warm); }
+  .now { flex: 1; min-width: 140px; }
+  .now-label {
+    font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+  .now-name { font-size: 1.1rem; color: var(--accent-warm); font-weight: 300; }
+  .player-hint {
+    font-family: var(--serif); font-style: italic; font-size: 0.95rem;
+    color: var(--ink-dim); margin: 12px 0 0;
+  }
+
+  .level { display: flex; align-items: flex-end; gap: 3px; height: 26px; flex: none; }
+  .level span {
+    width: 3px; height: 4px; background: var(--accent-water);
+    opacity: 0.3; border-radius: 1px;
+  }
+  .level.on span { animation: bars 1.1s ease-in-out infinite; opacity: 0.85; }
+  .level.on span:nth-child(2n) { animation-duration: 1.5s; }
+  .level.on span:nth-child(3n) { animation-duration: 0.9s; }
+  .level.on span:nth-child(4n) { animation-duration: 1.8s; }
+  @keyframes bars { 0%, 100% { height: 4px; } 50% { height: 24px; } }
+
+  .caption {
+    font-family: var(--sans); font-size: 0.9rem; color: var(--ink-faint);
+    max-width: var(--measure); line-height: 1.6;
+  }
+
+  @media (max-width: 600px) {
+    .hear-page { padding-top: 110px; }
+    .state { font-size: 0.6rem; }
+    .level { display: none; }
+  }
+</style>

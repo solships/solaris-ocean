@@ -7,6 +7,7 @@ const currentPath = Astro.url.pathname;
     <a href="/" class="brand">SOLARIS</a>
     <div class="links">
       <a href="/ocean" class:list={[{ active: currentPath.startsWith('/ocean') }]}>Ocean</a>
+      <a href="/hear" class:list={[{ active: currentPath.startsWith('/hear') }]}>Hear</a>
       <a href="/bulletins" class:list={[{ active: currentPath.startsWith('/bulletins') }]}>Bulletins</a>
       <a href="/writings" class:list={[{ active: currentPath.startsWith('/writings') }]}>Writings</a>
       <a href="/research" class:list={[{ active: currentPath.startsWith('/research') }]}>Research</a>
